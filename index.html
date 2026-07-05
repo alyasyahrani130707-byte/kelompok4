@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Observatorium — Kuis Sains &amp; Rasa Ingin Tahu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="stars" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wordmark">
+    <span class="wordmark-dot"></span>
+    OBSERVATORIUM
+  </div>
+  <div class="best-score" id="bestScoreDisplay">Skor terbaik: <span id="bestScoreValue">—</span></div>
+</header>
+
+<main class="stage">
+
+  <!-- LAYAR 1: BERANDA -->
+  <section class="screen screen--intro is-active" id="screen-intro">
+    <p class="eyebrow">Misi Pengamatan No. 01</p>
+    <h1 class="headline">Seberapa jauh<br>rasa ingin tahumu<br>menjangkau?</h1>
+    <p class="lede">10 pertanyaan seputar sains, alam semesta, dan penemuan.
+      Setiap pertanyaan punya batas waktu 15 detik — jawab secepat dan
+      setepat mungkin untuk mengumpulkan bintang.</p>
+
+    <div class="briefing">
+      <div class="briefing-item">
+        <span class="briefing-num">10</span>
+        <span class="briefing-label">Pertanyaan</span>
+      </div>
+      <div class="briefing-item">
+        <span class="briefing-num">15<small>d</small></span>
+        <span class="briefing-label">per soal</span>
+      </div>
+      <div class="briefing-item">
+        <span class="briefing-num">4</span>
+        <span class="briefing-label">Pilihan jawaban</span>
+      </div>
+    </div>
+
+    <button class="btn btn--primary" id="btnStart">Mulai Pengamatan →</button>
+  </section>
+
+  <!-- LAYAR 2: KUIS -->
+  <section class="screen screen--quiz" id="screen-quiz">
+    <div class="quiz-hud">
+      <div class="hud-left">
+        <span class="hud-label">Soal</span>
+        <span class="hud-count"><span id="qCurrent">1</span>/<span id="qTotal">10</span></span>
+      </div>
+
+      <div class="timer-ring" id="timerRing">
+        <svg viewBox="0 0 80 80" width="72" height="72">
+          <circle class="ring-track" cx="40" cy="40" r="34"></circle>
+          <circle class="ring-progress" id="ringProgress" cx="40" cy="40" r="34"></circle>
+        </svg>
+        <span class="timer-value" id="timerValue">15</span>
+      </div>
+
+      <div class="hud-right">
+        <span class="hud-label">Skor</span>
+        <span class="hud-count" id="scoreValue">0</span>
+      </div>
+    </div>
+
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <p class="category-tag" id="categoryTag">Kategori</p>
+    <h2 class="question-text" id="questionText">Memuat pertanyaan…</h2>
+
+    <div class="options" id="optionsGrid" role="group" aria-label="Pilihan jawaban"></div>
+
+    <p class="feedback-line" id="feedbackLine" aria-live="polite">&nbsp;</p>
+  </section>
+
+  <!-- LAYAR 3: HASIL -->
+  <section class="screen screen--result" id="screen-result">
+    <p class="eyebrow">Laporan Pengamatan</p>
+    <div class="result-badge" id="resultBadge">A</div>
+    <h1 class="headline headline--result" id="resultTitle">Luar Biasa!</h1>
+    <p class="lede" id="resultSubtitle">Kamu benar-benar mengamati semesta dengan saksama.</p>
+
+    <div class="result-stats">
+      <div class="stat-block">
+        <span class="stat-num" id="resultScore">0</span>
+        <span class="stat-label">Skor akhir</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num" id="resultCorrect">0/10</span>
+        <span class="stat-label">Jawaban benar</span>
+      </div>
+      <div class="stat-block">
+        <span class="stat-num" id="resultStreak">0</span>
+        <span class="stat-label">Rentetan terbaik</span>
+      </div>
+    </div>
+
+    <div class="review-list" id="reviewList" aria-label="Rincian jawaban"></div>
+
+    <div class="result-actions">
+      <button class="btn btn--primary" id="btnRetry">Ulangi Pengamatan</button>
+      <button class="btn btn--ghost" id="btnShare">Salin Ringkasan Hasil</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  Dasar Pemrograman Web · Proyek Kuis Interaktif · Dibangun dengan HTML, CSS &amp; JavaScript
+</footer>
+
+<script src="js/questions.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
